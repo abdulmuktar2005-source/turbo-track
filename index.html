@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101415">
+  <link rel="icon" type="image/png" href="%BASE_URL%assets/car_green_1.png"><title>Turbo Track</title>
+</head>
+<body>
+<main class="shell">
+  <header>
+    <strong class="wordmark"><i></i> TURBO <em>TRACK</em></strong>
+    <div class="actions"><button id="pause" disabled>Pause</button><button id="mute" aria-pressed="false">Sound on</button></div>
+  </header>
+  <section class="stage" aria-label="Turbo Track race">
+    <div id="game"></div>
+    <aside id="hud" hidden>
+      <div class="track-name"><small>Circuit</small><strong id="track"></strong></div>
+      <div><small>Lap</small><output id="lap">1 / 3</output></div>
+      <div><small>Position</small><output id="position">1 / 4</output></div>
+      <div><small>Speed</small><output id="speed">0</output><small> km/h</small></div>
+      <div><small>Race time</small><output id="time">0:00.00</output></div>
+      <div><small>Best lap</small><output id="best">—</output></div>
+    </aside>
+    <canvas id="map" width="170" height="114" aria-label="Track minimap" hidden></canvas>
+    <div id="boost" hidden><span>BOOST</span><progress max="1.65" aria-label="Boost remaining"></progress></div>
+    <div id="countdown" aria-live="polite" hidden></div>
+    <div id="overlay">
+      <section id="title-panel" class="panel">
+        <p class="eyebrow">Arcade racing</p>
+        <h1>Turbo<br><em>Track</em></h1>
+        <p>Three circuits. Three laps.<br>Four drivers on the grid.</p>
+        <button class="primary" id="select" disabled>Loading…</button>
+      </section>
+      <section id="select-panel" class="panel" hidden>
+        <div class="panel-head"><h2>Choose a circuit</h2><button id="back">Back</button></div>
+        <p class="summary">Finish in the top three to unlock the next circuit.</p>
+        <div id="tracks"></div>
+      </section>
+      <section id="pause-panel" class="panel narrow" hidden>
+        <p class="eyebrow">Race suspended</p><h2>Paused</h2>
+        <div class="actions"><button class="primary" id="resume">Resume race</button><button id="restart">Restart</button><button id="exit">Circuits</button></div>
+      </section>
+      <section id="result-panel" class="panel narrow" hidden>
+        <p class="eyebrow" id="result-track"></p>
+        <h2 id="result-heading">Race complete</h2>
+        <p id="result-details"></p>
+        <ol id="results" aria-label="Race standings"></ol>
+        <div class="actions"><button class="primary" id="replay">Race again</button><button id="circuits">Circuits</button></div>
+      </section>
+    </div>
+  </section>
+  <footer><span><kbd>W</kbd> / <kbd>↑</kbd> Accelerate</span><span><kbd>S</kbd> / <kbd>↓</kbd> Brake &amp; reverse</span><span><kbd>A D</kbd> / <kbd>← →</kbd> Steer</span><span><kbd>Space</kbd> Drift</span><span><kbd>Esc</kbd> Pause</span><span><kbd>R</kbd> Restart</span><span><kbd>M</kbd> Mute</span></footer>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body></html>
